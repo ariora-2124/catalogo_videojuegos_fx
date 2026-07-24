@@ -17,3 +17,11 @@ He intenado aplicar todas las normas de Clean Code que conozco actualmente (que 
 ### Puesta en marcha
 
 En proceso.
+
+# Objetivos
+
+- No cagarla (Imposible)
+- Añadir alguna tecnologia para BBDD local (WIP)
+- Añadir interfaz gráfica con JavaFx (No iniciado)
+- Mejoras de funcionamiento en los métodos (No iniciado)
+- Añadir validaciones (No iniciado)
