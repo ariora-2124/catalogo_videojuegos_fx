@@ -1,6 +1,8 @@
+import bd.InicializadorDB;
 import menu.Gestor;
 import menu.Menu;
 
+import java.io.IOException;
 import java.sql.SQLException;
 
 /**
@@ -21,6 +23,7 @@ public class Main {
         // try/catch para las excepciones checked de SQL
 
         try {
+            InicializadorDB.inicializar();
             menu.menuPrincipal();
 
         } catch (SQLException e) {
@@ -28,6 +31,8 @@ public class Main {
             System.out.println("Excepción SQL en Main");
             throw new RuntimeException(e);
 
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 }

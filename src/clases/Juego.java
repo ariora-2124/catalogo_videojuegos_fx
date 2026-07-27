@@ -15,7 +15,7 @@ public class Juego {
     private String nombreJuego;
     private String nombreDirector;
     private double precio;
-    private String fichaSteam;
+    private String paginaWeb;
     private boolean multijugador;
     private String descripcionJuego;
     private int notaMetacritic;
@@ -45,7 +45,7 @@ public class Juego {
     }
 
     public Juego (int idJuego, String nombreJuego, String nombreDirector,
-                  double precio, String fichaSteam, boolean multijugador,
+                  double precio, String paginaWeb, boolean multijugador,
                   String descripcionJuego, int notaMetacritic, double notaPersonal,
                   int idDesarrolladora, ArrayList<Genero> generos,ArrayList<Plataforma> plataformas) {
 
@@ -53,7 +53,7 @@ public class Juego {
         setNombreJuego(nombreJuego);
         setNombreDirector(nombreDirector);
         setPrecio(precio);
-        setFichaSteam(fichaSteam);
+        setPaginaWeb(paginaWeb);
         setMultijugador(multijugador);
         setDescripcionJuego(descripcionJuego);
         setNotaMetacritic(notaMetacritic);
@@ -99,12 +99,12 @@ public class Juego {
         this.precio = precio;
     }
 
-    public String getFichaSteam() {
-        return fichaSteam;
+    public String getPaginaWeb() {
+        return paginaWeb;
     }
 
-    public void setFichaSteam(String fichaSteam) {
-        this.fichaSteam = fichaSteam;
+    public void setPaginaWeb(String paginaWeb) {
+        this.paginaWeb = paginaWeb;
     }
 
     public boolean isMultijugador() {
@@ -172,7 +172,7 @@ public class Juego {
                 ", nombreJuego='" + nombreJuego + '\'' +
                 ", nombreDirector='" + nombreDirector + '\'' +
                 ", precio=" + precio +
-                ", fichaSteam='" + fichaSteam + '\'' +
+                ", fichaSteam='" + paginaWeb + '\'' +
                 ", multijugador=" + multijugador +
                 ", descripcionJuego='" + descripcionJuego + '\'' +
                 ", notaMetacritic=" + notaMetacritic +

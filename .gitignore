@@ -6,6 +6,7 @@ out/
 /.idea/
 .env
 catalogo_videojuegos_fx.iml
+data
 
 ### Eclipse ###
 .apt_generated

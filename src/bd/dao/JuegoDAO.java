@@ -27,7 +27,7 @@ public class JuegoDAO {
 
         String insertarSQL =
                 "INSERT INTO juegos (nombre_juego,nombre_director, precio,\n" +
-                "ficha_steam, multijugador,descripcion_juego, \n" +
+                "pagina_web, multijugador,descripcion_juego, \n" +
                 "nota_metacritic,nota_personal,id_desarrolladora)\n" +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
@@ -44,7 +44,7 @@ public class JuegoDAO {
             ps.setString(1, juegos.getNombreJuego());
             ps.setString(2, juegos.getNombreDirector());
             ps.setDouble(3, juegos.getPrecio());
-            ps.setString(4, juegos.getFichaSteam());
+            ps.setString(4, juegos.getPaginaWeb());
             ps.setBoolean(5, juegos.isMultijugador());
             ps.setString(6, juegos.getDescripcionJuego());
             ps.setInt(7, juegos.getNotaMetacritic());
@@ -73,7 +73,7 @@ public class JuegoDAO {
         String busquedaSQL =
                 "SELECT id_juego, nombre_juego, \n" +
                 "nombre_director, precio, \n" +
-                "ficha_steam, multijugador, \n" +
+                "pagina_web, multijugador, \n" +
                 "descripcion_juego, nota_metacritic, \n" +
                 "nota_personal, id_desarrolladora\n" +
                 "FROM juegos";
@@ -138,7 +138,7 @@ public class JuegoDAO {
             ps.setString(1,juegos.getNombreJuego());
             ps.setString(2,juegos.getNombreDirector());
             ps.setDouble(3,juegos.getPrecio());
-            ps.setString(4, juegos.getFichaSteam());
+            ps.setString(4, juegos.getPaginaWeb());
             ps.setBoolean(5, juegos.isMultijugador());
             ps.setString(6, juegos.getDescripcionJuego());
             ps.setInt(7, juegos.getNotaMetacritic());
