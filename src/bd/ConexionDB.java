@@ -5,17 +5,17 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
- * Esta clase se encarga de definir las variables con las credenciales de la bbdd
- * y realizar la conexión con la bbdd
+ * Gestiona la conexion con la bbdd de H2
+ * la bbdd se guarda en /data/catalogo
  */
 
 public class ConexionDB {
 
-    // 3 variables, url, usuario y pass llamando a las variables de entorno
+    // Variables para conectar con H2
 
-    private static final String URL = System.getenv("DB_URL");
-    private static final String USER = System.getenv("DB_USER");
-    private static final String PASS = System.getenv("DB_PASS");
+    private static final String URL = "jdbc:h2:./data/catalogo";
+    private static final String USER = "sa";
+    private static final String PASS = "";
 
     /*
     Metodo conectar con tipo Connection de la clase con el mismo nombre

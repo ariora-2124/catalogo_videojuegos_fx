@@ -1,0 +1,15 @@
+feat	Añades funcionalidad nueva
+fix	Corriges un bug
+refactor	Cambias código sin añadir ni corregir nada
+docs	Cambias documentación o README
+chore	Tareas de mantenimiento (dependencias, config)
+style	Formato, espacios, nombres — sin cambio de lógica
+
+# Mal
+git commit -m "cambios en dao"
+
+# Bien
+git commit -m "feat(JuegoDAO): add findAll method with genre and platform joins"
+git commit -m "fix(ConexionDB): replace remote MySQL URL with H2 embedded connection"
+git commit -m "chore: add H2 dependency to project libraries"
+git commit -m "refactor(Gestor): extract validation logic to separate method"
