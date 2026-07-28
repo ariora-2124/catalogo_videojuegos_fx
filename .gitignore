@@ -7,6 +7,8 @@ out/
 .env
 catalogo_videojuegos_fx.iml
 data
+target
+/sql/
 
 ### Eclipse ###
 .apt_generated

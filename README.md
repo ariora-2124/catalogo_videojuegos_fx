@@ -4,11 +4,11 @@ Por definir
 
 ### Tecnologías usadas
 
-- Java 25
+- Java 26
 - MySQL
 - JDBC
 - JavaFx
-- InteliJ
+- IntelliJ
 - H2
 - Maven
 
@@ -19,7 +19,8 @@ Por definir
 # Objetivos
 
 - No cagarla (Imposible)
-- Añadir alguna tecnologia para BBDD local // va a ser H2 (WIP)
+- Añadido H2 para bbdd embebida (DONE)
+- Añadido MAVEN como gestor de depedencias
 - Añadir interfaz gráfica con JavaFx (No iniciado)
 - Mejoras de funcionamiento en los métodos (No iniciado)
 - Añadir validaciones (No iniciado)
