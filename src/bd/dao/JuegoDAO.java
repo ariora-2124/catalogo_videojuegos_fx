@@ -93,7 +93,7 @@ public class JuegoDAO {
             while (rs.next()) {
                 Juego j = new Juego(rs.getInt("id_juego"), rs.getString("nombre_juego"),
                         rs.getString("nombre_director"), rs.getDouble("precio"),
-                        rs.getString("ficha_steam"), rs.getBoolean("multijugador"),
+                        rs.getString("pagina_web"), rs.getBoolean("multijugador"),
                         rs.getString("descripcion_juego"), rs.getInt("nota_metacritic"),
                         rs.getDouble("nota_personal"), rs.getInt("id_desarrolladora"),
                         new ArrayList<>(), new ArrayList<>());
@@ -120,7 +120,7 @@ public class JuegoDAO {
         String actualizarSQL = """
                                 UPDATE juegos
                                 SET nombre_juego = ?, nombre_director = ?, precio = ?,
-                                ficha_steam = ?, multijugador = ?, descripcion_juego = ?,
+                                pagina_web = ?, multijugador = ?, descripcion_juego = ?,
                                 nota_metacritic = ?, nota_personal = ?, id_desarrolladora = ?
                                 WHERE id_juego = ?
                                 """;

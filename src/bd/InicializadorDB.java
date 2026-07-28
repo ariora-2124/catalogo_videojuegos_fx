@@ -24,6 +24,10 @@ public class InicializadorDB {
         String sql = Files.readString(Path.of("sql/schema.sql"));
         String[] sentencias = sql.split(";");
 
+        // similar al schema.sql incluimos los datos de prueba de data.sql para ser ejecutados
+        String sqlDatos = Files.readString(Path.of("sql/data.sql"));
+        String[] insercionDatos = sqlDatos.split(";");
+
         /*
         try whith resources de la conexion dentro un bucle for que
         va ejecutando cada sentencia del array
@@ -38,6 +42,20 @@ public class InicializadorDB {
 
                 } catch (SQLException e) {
                     System.out.println("Falló la ejecución de la sentencia");
+                    throw new RuntimeException(e);
+                }
+
+            }
+
+            // este bucle va ejecutando la inserción de datos de prueba en la bbdd al iniciar
+
+            for (String insercion : insercionDatos) {
+
+                try(PreparedStatement ps = conexion.prepareStatement(insercion)) {
+                    ps.executeUpdate();
+
+                } catch (SQLException e) {
+                    System.out.println("Falló la ejecución de la insercion");
                     throw new RuntimeException(e);
                 }
 

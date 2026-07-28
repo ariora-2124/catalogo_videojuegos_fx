@@ -2,7 +2,6 @@ CREATE TABLE IF NOT EXISTS plataformas (
 id_plataforma int PRIMARY KEY AUTO_INCREMENT,
 nombre_plataforma VARCHAR(100) NOT null
 );
-
 CREATE TABLE IF NOT EXISTS generos (
 id_genero int PRIMARY KEY AUTO_INCREMENT,
 nombre_genero VARCHAR(100) NOT null
