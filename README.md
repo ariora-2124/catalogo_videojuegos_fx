@@ -10,6 +10,7 @@ Por definir
 - JavaFx
 - InteliJ
 - H2
+- Maven
 
 ### Puesta en marcha
 

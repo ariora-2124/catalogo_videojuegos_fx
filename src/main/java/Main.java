@@ -14,7 +14,7 @@ import java.sql.SQLException;
 public class Main {
     public static void main(String[] args) {
 
-        //Objetos gestor y menu
+        //Objetos gestor y menuS
         //Menu tiene a gestor como firma
 
         Gestor gestor = new Gestor();

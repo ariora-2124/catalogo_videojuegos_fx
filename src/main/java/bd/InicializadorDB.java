@@ -1,8 +1,7 @@
 package bd;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -18,14 +17,31 @@ public class InicializadorDB {
 
     public static void inicializar() throws IOException {
 
-        // la variable sql pasa a string el contenido de schema.sql
-        // la variable sencencias separa las sentencias del archivo en un array por;
+        /*
+        creamos una variable de tipo inputStream y le indicamos de valor la clase inicializador
+        despues cargamos la clase con el metodo y obtenermos el recurso como stream desde la url
+        la variable sql pasa a string el contenido de schema.sql
+        la variable sencencias separa las sentencias del archivo en un array por;
+        */
 
-        String sql = Files.readString(Path.of("sql/schema.sql"));
+        // ## HAY QUE MEJORARLO ##
+        // NO TENGO TRIM
+        // NO TENGO TRY()
+
+        InputStream schema = InicializadorDB.class
+                .getClassLoader()
+                .getResourceAsStream("sql/schema.sql");
+
+        String sql = new String(schema.readAllBytes());
         String[] sentencias = sql.split(";");
 
         // similar al schema.sql incluimos los datos de prueba de data.sql para ser ejecutados
-        String sqlDatos = Files.readString(Path.of("sql/data.sql"));
+
+        InputStream data = InicializadorDB.class
+                .getClassLoader()
+                .getResourceAsStream("sql/data.sql");
+
+        String sqlDatos = new String(data.readAllBytes());
         String[] insercionDatos = sqlDatos.split(";");
 
         /*
