@@ -20,8 +20,8 @@ Por definir
 
 - No cagarla (Imposible)
 - Añadido H2 para bbdd embebida (DONE)
-- Añadido MAVEN como gestor de depedencias
-- Añadir interfaz gráfica con JavaFx (No iniciado)
+- Añadido MAVEN como gestor de depedencias (DONE)
+- Añadir interfaz gráfica con JavaFx (WIP)
 - Mejoras de funcionamiento en los métodos (No iniciado)
 - Añadir validaciones (No iniciado)
 
