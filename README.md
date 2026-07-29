@@ -25,13 +25,16 @@ Por definir
 - Mejoras de funcionamiento en los métodos (No iniciado)
 - Añadir validaciones (No iniciado)
 
-# Lista de cosas que me han recomendado
-- Usar alguna arquitectura
-- Escribir todo en inglés
-- Usar procedimienos en vez de consultads BBDD harcodeadas
-- Cambiar SQLException en los Catch por Exception
-- Crear una clase que abra y cierre la conexión de la BD
-- No utilizar Switch para los menús
-- Tratar de usar unos commits más ordenados y claros
+# Recomendaciones
+
+Estas son algunas de las recomendaciones que me han dado para mejorar:
+
+- Usar alguna arquitectura (en este proyecto no lo haré)
+- Escribir todo en inglés (en este proyecto no lo haré)
+- Usar procedimienos en vez de consultads BBDD harcodeadas (revisando)
+- Cambiar SQLException en los Catch por Exception (revisando)
+- Crear una clase que abra y cierre la conexión de la BD (revisando)
+- No utilizar Switch para los menús (revisando)
+- Tratar de usar unos commits más ordenados y claros (trabajando en ello)
 
 Todas estas recomendaciones irán siendo implementadas o lo serán en futuros proyectos.
