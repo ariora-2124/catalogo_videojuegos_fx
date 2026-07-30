@@ -1,10 +1,7 @@
 import bd.InicializadorDB;
-import menu.Gestor;
-import menu.Menu;
-import ui.HolaMundo;
+import ui.MenuPrincipalFX;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 /**
  * Clase Main del proyecto encargada de arrancar la app
@@ -15,31 +12,11 @@ import java.sql.SQLException;
 public class Main {
     public static void main(String[] args) {
 
-        //Objetos gestor y menus
-        //Menu tiene a gestor como firma
-
-//        Gestor gestor = new Gestor();
-//        Menu menu = new Menu(gestor); Menú CLI OLD
-
-
-//      try {
-//
-//             menu.menuPrincipal();
-//
-//        } catch (SQLException e) {
-//
-//            System.out.println("Excepción SQL en Main");
-//            throw new RuntimeException(e);
-//
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
-
 
         try {
 
             InicializadorDB.inicializar();
-            HolaMundo.launch(HolaMundo.class, args);
+            MenuPrincipalFX.launch(MenuPrincipalFX.class, args);
 
         } catch (IOException e) {
 
@@ -51,8 +28,6 @@ public class Main {
             System.out.println("Error en el MAIN");
             throw new RuntimeException(e);
         }
-
-        // try/catch para las excepciones checked de SQL
 
 
     }
