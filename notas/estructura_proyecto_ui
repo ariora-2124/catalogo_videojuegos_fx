@@ -1,0 +1,19 @@
+Main.java -> extiende -> Application tiene start()
+
+ui/
+- MenuBase.java            ← abstracta
+- MenuInicio.java           extiende MenuBase
+- MenuJuegos.java           extiende MenuBase
+- MenuGeneros.java          extiende MenuBase
+- MenuPlataformas.java      extiende MenuBase
+- MenuDesarrolladores.java  extiende MenuBase
+
+controllers/
+- ControllerBase.java      ← abstracta
+- ControllerJuegos.java             extiende ControllerBase
+- ControllerGeneros.java            extiende ControllerBase
+- ControllerPlataformas.java        extiende ControllerBase
+- ControllerDesarrolladores.java    extiende ControllerBase
+
+resources/css/
+- estilo.css

@@ -1,6 +1,5 @@
 package ui;
 
-import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -9,7 +8,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
@@ -23,19 +21,17 @@ import javafx.stage.Stage;
  * ejemplos de https://fxdocs.github.io/docs/html5/ asi que sale lo que sale
  */
 
-public class MenuPrincipalFX extends Application {
+public class MenuInicio {
 
     private Stage stage; // variable stage general de la clase
 
-    @Override
-    public void start(Stage primaryStage) throws Exception {
-        this.stage = primaryStage;
-        primaryStage.setScene(new Scene(menuPrincipal(), Color.GRAY));
-        primaryStage.setMaximized(true);
-        primaryStage.setTitle("Catalogo Videojuegos FX");
-        primaryStage.show();
-
+    public MenuInicio(Stage primaryStage) {
     }
+
+
+    // metodo start de JavaFX sin eso no arrancan las ventanas
+
+
 
     private Parent menuPrincipal () {
 
