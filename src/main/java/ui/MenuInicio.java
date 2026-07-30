@@ -1,69 +1,43 @@
 package ui;
 
 import javafx.application.Platform;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
-import javafx.scene.text.Text;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 /**
- * Esta clase se encarga de lanzar la ventana de JavaFx entiende Application
- * actualmente contiene todo el codigo de las ventanas del programa
- * lo que hace que leerla provoque varias enfermedades, además estoy aprendiendo sobre la marcha con los
- * ejemplos de https://fxdocs.github.io/docs/html5/ asi que sale lo que sale
+ * Esta clase es la clase que representa el menú inicial del programa
+ * será la primera ventana que verá el usuario, desde ella se pueden ir
+ * a las gestiones de los demás menús o salir del programa
  */
 
-public class MenuInicio {
+public class MenuInicio extends MenuBase {
 
-    private Stage stage; // variable stage general de la clase
+    // variable stage de la clase
+
+    public Stage stage;
+
+    // constructor de la clase
 
     public MenuInicio(Stage primaryStage) {
+        this.stage = primaryStage;
     }
 
 
-    // metodo start de JavaFX sin eso no arrancan las ventanas
+    @Override
+    protected String getTitulo() {
+        return "Menu Inicio";
+    }
 
-
-
-    private Parent menuPrincipal () {
-
-        // VBox que envuelve el stage
-
-        VBox principal = new VBox();
-        principal.setStyle("-fx-border-color: blue; -fx-border-width: 3"); // bordes
-
-
-        // HBox para el título
-
-        HBox tituloPrincipal = new HBox();
-
-        tituloPrincipal.setPadding(new Insets(15, 15,15, 15)); // añade paddings
-        tituloPrincipal.setSpacing(10); // añade espacios entre elementos
-        tituloPrincipal.setAlignment(Pos.TOP_CENTER); // alineacion de los elementos
-        tituloPrincipal.setStyle("-fx-border-color: red; -fx-border-width: 3");
-        tituloPrincipal.setBackground(Background.fill(Color.BEIGE));
-
-        Text titulo = new Text("Menu principal");
-
+    @Override
+    protected Parent getContenido() {
 
         // HBox los botones a las gestiones
 
         HBox bloquePrincipal = new HBox();
-
-        bloquePrincipal.setStyle("-fx-border-width: 3; -fx-border-color: green");
-        bloquePrincipal.setAlignment(Pos.CENTER);
-        bloquePrincipal.setSpacing(20);
-        bloquePrincipal.setPadding(new Insets(25, 25, 25, 25));
-        bloquePrincipal.setBackground(Background.fill(Color.PURPLE));
-
 
 
         // botones de las gestiones
@@ -71,76 +45,41 @@ public class MenuInicio {
         Button gestionarJuegos = new Button("Gestionar juegos");
 
         gestionarJuegos.setOnAction(e -> {
-            stage.setScene(new Scene(menuGeneros()));
+            stage.setScene(new Scene( new StackPane()));
         });
 
         Button gestionarPlataformas = new Button("Gestionar plataformas");
 
         gestionarPlataformas.setOnAction(e -> {
-            stage.setScene(new Scene(menuGeneros()));
+            stage.setScene(new Scene( new StackPane()));
         });
 
         Button gestionarGeneros = new Button("Gestionar generos");
 
         gestionarGeneros.setOnAction(e -> {
-            stage.setScene(new Scene(menuGeneros()));
+            stage.setScene(new Scene( new StackPane()));
         });
 
         Button gestionarDesarrolladores = new Button("Gestionar desarrolladores");
 
         gestionarDesarrolladores.setOnAction(e -> {
-            stage.setScene(new Scene(menuGeneros()));
+            stage.setScene(new Scene( new StackPane()));
         });
 
+        bloquePrincipal.getChildren().addAll(
+                gestionarDesarrolladores,gestionarGeneros,
+                gestionarJuegos,gestionarPlataformas);
 
-        // HBox para el bloque salir
-
-        HBox salir = new HBox();
-
-        salir.setStyle("-fx-border-color: yellow; -fx-border-width: 3");
-        salir.setAlignment(Pos.CENTER);
-        salir.setPadding(new Insets(25, 25, 25, 25));
-        salir.setBackground(Background.fill(Color.BLACK));
-
-
-
-        Button salirPrograma = new Button("Salir");
-
-        salirPrograma.setOnAction(e -> Platform.exit()); // Finaliza el programa
-
-
-        // los bloques llaman a sus hijos
-
-        tituloPrincipal.getChildren().addAll(titulo);
-        bloquePrincipal.getChildren().addAll(gestionarJuegos,gestionarPlataformas,gestionarDesarrolladores,gestionarGeneros);
-        salir.getChildren().addAll(salirPrograma);
-        principal.getChildren().addAll(tituloPrincipal, bloquePrincipal,salir);
-
-        return principal;
-
+        return bloquePrincipal;
     }
 
+    @Override
+    protected Parent getSalida() {
+        Button salir = new Button("Salir");
 
-    private Parent menuGeneros () {
+        salir.setOnAction(e -> Platform.exit());
 
-        HBox caja2 = new HBox();
-        caja2.setPadding(new Insets(15, 15,15, 15));
-        caja2.setBackground(Background.fill(Paint.valueOf("#000")));
-        caja2.setSpacing(10);
-
-        Text test = new Text(""" 
-                    ##### Opciones Generos #####
-                    
-                    1. Gestionar genero
-                    
-                    """);
-
-        test.setFill(Color.RED);
-
-
-        caja2.getChildren().addAll(test);
-
-        return caja2;
+        return salir;
     }
 
 }

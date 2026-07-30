@@ -2,6 +2,7 @@ import bd.InicializadorDB;
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import ui.MenuInicio;
 
@@ -9,14 +10,11 @@ import java.io.IOException;
 
 /**
  * Clase Main del proyecto encargada de arrancar la app
- * su objetivo es crear los objetos de gestor y menú
- * y acceder a ellos mediante llamadas
+ * su objetivo es arrancar las ventanas con launch gracias al metodo start
  */
 
 public class Main extends Application {
     public static void main(String[] args) {
-
-
 
         try {
 
@@ -36,16 +34,20 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+
+        // objeto de la clase menu inicio con stage como parametro
         MenuInicio menuPrincipal = new MenuInicio(stage);
-        stage.setScene(new Scene(menuPrincipal()));
+
+        // llamada al metodo build de MenuBase encargado de construir la estructura de cajas
+        stage.setScene(new Scene(menuPrincipal.build()));
+
+        // la ventana se abre maximizada al maximo de la pantalla
         stage.setMaximized(true);
+
+        // titulo de la ventana
         stage.setTitle("Catalogo Videojuegos FX");
         stage.show();
 
-    }
-
-    private Parent menuPrincipal() {
-        return null;
     }
 
 }
