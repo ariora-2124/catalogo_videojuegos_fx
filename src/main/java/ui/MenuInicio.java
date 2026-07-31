@@ -45,30 +45,30 @@ public class MenuInicio extends MenuBase {
         Button gestionarJuegos = new Button("Gestionar juegos");
 
         gestionarJuegos.setOnAction(e -> {
-            stage.setScene(new Scene( new StackPane()));
+            stage.setScene(new Scene(new MenuGenero(stage).build()));
         });
 
         Button gestionarPlataformas = new Button("Gestionar plataformas");
 
         gestionarPlataformas.setOnAction(e -> {
-            stage.setScene(new Scene( new StackPane()));
+            stage.setScene(new Scene(new MenuGenero(stage).build()));
         });
 
         Button gestionarGeneros = new Button("Gestionar generos");
 
         gestionarGeneros.setOnAction(e -> {
-            stage.setScene(new Scene( new StackPane()));
+            stage.setScene(new Scene(new MenuGenero(stage).build()));
         });
 
         Button gestionarDesarrolladores = new Button("Gestionar desarrolladores");
 
         gestionarDesarrolladores.setOnAction(e -> {
-            stage.setScene(new Scene( new StackPane()));
+            stage.setScene(new Scene(new MenuGenero(stage).build()));
         });
 
         bloquePrincipal.getChildren().addAll(
-                gestionarDesarrolladores,gestionarGeneros,
-                gestionarJuegos,gestionarPlataformas);
+                gestionarJuegos,gestionarGeneros,
+                gestionarPlataformas,gestionarDesarrolladores);
 
         return bloquePrincipal;
     }
