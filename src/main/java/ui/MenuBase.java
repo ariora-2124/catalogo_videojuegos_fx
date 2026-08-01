@@ -1,10 +1,12 @@
 package ui;
 
+import controllers.ControllerBase;
 import javafx.scene.Parent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
 /**
  * Esta es la clase que se utiliza como base para todas las demás
@@ -12,6 +14,23 @@ import javafx.scene.control.Button;
  */
 
 public abstract class MenuBase {
+
+    // atributos de la clase
+
+    protected Stage stage;
+    protected ControllerBase controller;
+
+    // constructores de MenuBase
+
+    protected MenuBase (Stage stage) {
+        this.stage = stage;
+    }
+
+    protected MenuBase (Stage stage, ControllerBase controller) {
+        this.stage = stage;
+        this.controller = controller;
+    }
+
 
     // metodos abstractos para los titulos, contenido y salida
 
@@ -21,8 +40,14 @@ public abstract class MenuBase {
     // metodo con los botones de salida
 
     protected  Parent getSalida() {
+
         Button salir = new Button("Salir");
+        salir.setOnAction(
+                e -> controller.pruebaSalir());
+
         Button volver = new Button("Volver");
+        volver.setOnAction(
+                e -> controller.pruebaVolver());
 
         HBox hbox = new HBox();
         hbox.getChildren().addAll(salir,volver);
@@ -32,6 +57,7 @@ public abstract class MenuBase {
 
     /*
     * estructura de cajas por defecto para todos los menus
+    * build es el metodo que se encarga de montar la estructura de los menus
     */
 
     public Parent build() {

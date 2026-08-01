@@ -1,11 +1,11 @@
 package ui;
 
+import controllers.ControllerBase;
 import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 /**
@@ -16,15 +16,17 @@ import javafx.stage.Stage;
 
 public class MenuInicio extends MenuBase {
 
-    // variable stage de la clase
-
-    public Stage stage;
-
     // constructor de la clase
 
-    public MenuInicio(Stage primaryStage) {
-        this.stage = primaryStage;
+    public MenuInicio(Stage stage) {
+        super(stage);
     }
+
+    public MenuInicio(Stage primaryStage, ControllerBase controller) {
+        super(primaryStage,controller);
+    }
+
+
 
 
     @Override
@@ -35,6 +37,8 @@ public class MenuInicio extends MenuBase {
     @Override
     protected Parent getContenido() {
 
+
+
         // HBox los botones a las gestiones
 
         HBox bloquePrincipal = new HBox();
@@ -44,27 +48,23 @@ public class MenuInicio extends MenuBase {
 
         Button gestionarJuegos = new Button("Gestionar juegos");
 
-        gestionarJuegos.setOnAction(e -> {
-            stage.setScene(new Scene(new MenuGenero(stage).build()));
-        });
+        gestionarJuegos.setOnAction(
+                e -> controller.pruebaControllerJuego(stage));
 
         Button gestionarPlataformas = new Button("Gestionar plataformas");
 
-        gestionarPlataformas.setOnAction(e -> {
-            stage.setScene(new Scene(new MenuGenero(stage).build()));
-        });
+        gestionarPlataformas.setOnAction(
+                e -> controller.pruebaControllerPlataforma(stage));
 
         Button gestionarGeneros = new Button("Gestionar generos");
 
-        gestionarGeneros.setOnAction(e -> {
-            stage.setScene(new Scene(new MenuGenero(stage).build()));
-        });
+        gestionarGeneros.setOnAction(
+                e -> controller.pruebaControllerGenero(stage));
 
         Button gestionarDesarrolladores = new Button("Gestionar desarrolladores");
 
-        gestionarDesarrolladores.setOnAction(e -> {
-            stage.setScene(new Scene(new MenuGenero(stage).build()));
-        });
+        gestionarDesarrolladores.setOnAction(
+                e -> controller.pruebaControllerDesarrolladora(stage));
 
         bloquePrincipal.getChildren().addAll(
                 gestionarJuegos,gestionarGeneros,
@@ -77,7 +77,7 @@ public class MenuInicio extends MenuBase {
     protected Parent getSalida() {
         Button salir = new Button("Salir");
 
-        salir.setOnAction(e -> Platform.exit());
+        salir.setOnAction(e -> controller.pruebaSalir());
 
         return salir;
     }

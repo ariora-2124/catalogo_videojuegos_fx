@@ -10,6 +10,7 @@ ui/
 
 controllers/
 - ControllerBase.java      ← abstracta
+- ControllerInicio.java             extiende ControllerBase
 - ControllerJuegos.java             extiende ControllerBase
 - ControllerGeneros.java            extiende ControllerBase
 - ControllerPlataformas.java        extiende ControllerBase
