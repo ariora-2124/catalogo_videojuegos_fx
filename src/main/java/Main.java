@@ -37,7 +37,7 @@ public class Main extends Application {
     public void start(Stage stage) throws Exception {
 
         // objeto de la clase menu inicio con stage como parametro
-        MenuInicio menuPrincipal = new MenuInicio(stage,new ControllerBase());
+        MenuInicio menuPrincipal = new MenuInicio(stage,new ControllerBase(stage));
 
         // llamada al metodo build de MenuBase encargado de construir la estructura de cajas
         stage.setScene(new Scene(menuPrincipal.build()));

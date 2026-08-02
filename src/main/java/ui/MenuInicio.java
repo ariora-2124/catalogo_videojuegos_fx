@@ -37,8 +37,6 @@ public class MenuInicio extends MenuBase {
     @Override
     protected Parent getContenido() {
 
-
-
         // HBox los botones a las gestiones
 
         HBox bloquePrincipal = new HBox();
@@ -59,7 +57,7 @@ public class MenuInicio extends MenuBase {
         Button gestionarGeneros = new Button("Gestionar generos");
 
         gestionarGeneros.setOnAction(
-                e -> controller.pruebaControllerGenero(stage));
+                e -> controller.pruebaControllerGenero(stage, controller));
 
         Button gestionarDesarrolladores = new Button("Gestionar desarrolladores");
 

@@ -16,10 +16,6 @@ import javafx.stage.Stage;
 
 public class MenuGenero extends MenuBase {
 
-    // variable stage de la clase
-
-    public Stage stage;
-
     // constructor de la clase
 
     public MenuGenero(Stage primaryStage) {
@@ -27,7 +23,8 @@ public class MenuGenero extends MenuBase {
     }
 
     public MenuGenero(Stage primaryStage, ControllerBase base) {
-        super(primaryStage,base);
+        super(primaryStage);
+        this.controller = base;
     }
 
 
@@ -38,6 +35,7 @@ public class MenuGenero extends MenuBase {
 
     @Override
     protected Parent getContenido() {
+
 
         // HBox los botones a las gestiones
 

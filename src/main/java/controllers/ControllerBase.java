@@ -14,16 +14,16 @@ public class ControllerBase {
 
     private Stage stage;
 
-    public ControllerBase() {
+    public ControllerBase(Stage stage) {
         this.stage = stage;
     }
 
 
     // codigo provisional
 
-    public void pruebaControllerGenero(Stage stage) {
+    public void pruebaControllerGenero(Stage stage, ControllerBase controller) {
 
-        stage.setScene(new Scene(new MenuGenero(stage).build()));
+        stage.setScene(new Scene(new MenuGenero(stage, controller).build()));
 
     }
 
@@ -53,7 +53,7 @@ public class ControllerBase {
 
     public void pruebaVolver () {
 
-        stage.setScene(new Scene(new MenuInicio(stage).build()));
+        stage.setScene(new Scene(new MenuInicio(stage, new ControllerBase(stage)).build()));
 
     }
 
