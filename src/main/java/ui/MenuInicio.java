@@ -1,9 +1,7 @@
 package ui;
 
-import controllers.ControllerBase;
-import javafx.application.Platform;
+import controllers.ControllerInicio;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
@@ -22,11 +20,9 @@ public class MenuInicio extends MenuBase {
         super(stage);
     }
 
-    public MenuInicio(Stage primaryStage, ControllerBase controller) {
+    public MenuInicio(Stage primaryStage, ControllerInicio controller) {
         super(primaryStage,controller);
     }
-
-
 
 
     @Override
@@ -41,23 +37,28 @@ public class MenuInicio extends MenuBase {
 
         HBox bloquePrincipal = new HBox();
 
-
-        // botones de las gestiones
+         /*
+         estos botones son los accesos a los demás menús desde el menu inicio
+         cada botón llama a su metodo mostrar de la clase ControllerInicio y
+         carga una nueva escena con el menu correspondiente
+         */
 
         Button gestionarJuegos = new Button("Gestionar juegos");
 
         gestionarJuegos.setOnAction(
                 e -> controller.pruebaControllerJuego(stage));
 
+        Button gestionarGeneros = new Button("Gestionar generos");
+
+        gestionarGeneros.setOnAction(
+                e -> controller.mostrarMenuGenero(stage, controller));
+
+
         Button gestionarPlataformas = new Button("Gestionar plataformas");
 
         gestionarPlataformas.setOnAction(
                 e -> controller.pruebaControllerPlataforma(stage));
 
-        Button gestionarGeneros = new Button("Gestionar generos");
-
-        gestionarGeneros.setOnAction(
-                e -> controller.pruebaControllerGenero(stage, controller));
 
         Button gestionarDesarrolladores = new Button("Gestionar desarrolladores");
 

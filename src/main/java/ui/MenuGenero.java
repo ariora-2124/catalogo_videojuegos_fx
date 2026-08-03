@@ -1,7 +1,6 @@
 package ui;
 
-import controllers.ControllerBase;
-import javafx.application.Platform;
+import controllers.ControllerInicio;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -22,9 +21,8 @@ public class MenuGenero extends MenuBase {
         super(primaryStage);
     }
 
-    public MenuGenero(Stage primaryStage, ControllerBase base) {
-        super(primaryStage);
-        this.controller = base;
+    public MenuGenero(Stage primaryStage, ControllerInicio base) {
+        super(primaryStage,base);
     }
 
 

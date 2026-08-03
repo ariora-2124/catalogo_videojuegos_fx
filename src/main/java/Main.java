@@ -1,9 +1,7 @@
 import bd.InicializadorDB;
-import controllers.ControllerBase;
+import controllers.ControllerInicio;
 import javafx.application.Application;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import ui.MenuInicio;
 
@@ -37,7 +35,7 @@ public class Main extends Application {
     public void start(Stage stage) throws Exception {
 
         // objeto de la clase menu inicio con stage como parametro
-        MenuInicio menuPrincipal = new MenuInicio(stage,new ControllerBase(stage));
+        MenuInicio menuPrincipal = new MenuInicio(stage,new ControllerInicio(stage));
 
         // llamada al metodo build de MenuBase encargado de construir la estructura de cajas
         stage.setScene(new Scene(menuPrincipal.build()));

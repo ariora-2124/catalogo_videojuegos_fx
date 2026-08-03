@@ -1,6 +1,6 @@
 package ui;
 
-import controllers.ControllerBase;
+import controllers.ControllerInicio;
 import javafx.scene.Parent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -18,7 +18,7 @@ public abstract class MenuBase {
     // atributos de la clase
 
     protected Stage stage;
-    protected ControllerBase controller;
+    protected ControllerInicio controller;
 
     // constructores de MenuBase
 
@@ -26,7 +26,7 @@ public abstract class MenuBase {
         this.stage = stage;
     }
 
-    protected MenuBase (Stage stage, ControllerBase controller) {
+    protected MenuBase (Stage stage, ControllerInicio controller) {
         this.stage = stage;
         this.controller = controller;
     }

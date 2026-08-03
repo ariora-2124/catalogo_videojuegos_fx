@@ -10,18 +10,26 @@ import ui.*;
  * contendrá el codigo heredable para los demás
  */
 
-public class ControllerBase {
+public class ControllerInicio {
 
     private Stage stage;
 
-    public ControllerBase(Stage stage) {
+    public ControllerInicio(Stage stage) {
         this.stage = stage;
     }
 
 
-    // codigo provisional
+    /*
 
-    public void pruebaControllerGenero(Stage stage, ControllerBase controller) {
+    ## Sin Finalizar ##
+
+    Estos metodos muestran los diferentes menús del programa,
+    crean una nueva escena y llaman a su clase menu pasando el contraldor,
+    el stage y usando el metodo build de esa clase
+
+     */
+
+    public void mostrarMenuGenero (Stage stage, ControllerInicio controller) {
 
         stage.setScene(new Scene(new MenuGenero(stage, controller).build()));
 
@@ -53,7 +61,7 @@ public class ControllerBase {
 
     public void pruebaVolver () {
 
-        stage.setScene(new Scene(new MenuInicio(stage, new ControllerBase(stage)).build()));
+        stage.setScene(new Scene(new MenuInicio(stage, new ControllerInicio(stage)).build()));
 
     }
 
