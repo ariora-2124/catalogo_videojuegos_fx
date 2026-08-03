@@ -1,4 +1,4 @@
-package clases;
+package model;
 
 /**
  * Esta clase representa a una desarrolladora de videojuegos (Game Freak, Front Software, etc)

@@ -1,9 +1,9 @@
 package bd.dao;
 
 import bd.ConexionDB;
-import clases.Genero;
-import clases.Juego;
-import clases.Plataforma;
+import model.Genero;
+import model.Juego;
+import model.Plataforma;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

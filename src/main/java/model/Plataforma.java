@@ -1,4 +1,4 @@
-package clases;
+package model;
 
 /**
  * Esta clase representa a una plataforma en la que se puede jugar (PC, Nintendo Switch 2, etc)

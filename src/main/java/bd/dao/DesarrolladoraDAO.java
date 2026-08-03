@@ -1,7 +1,7 @@
 package bd.dao;
 
 import bd.ConexionDB;
-import clases.Desarrolladora;
+import model.Desarrolladora;
 import java.sql.*;
 import java.util.ArrayList;
 

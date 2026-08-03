@@ -1,4 +1,4 @@
-package clases;
+package model;
 
 /**
  * Esta clase representa a Genero de videojuegos (RPG, Shooter, etc)

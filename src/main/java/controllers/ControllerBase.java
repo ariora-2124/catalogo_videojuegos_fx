@@ -19,8 +19,6 @@ public abstract class ControllerBase {
     }
 
 
-
-
     public void salirPrograma () {
 
         Platform.exit();

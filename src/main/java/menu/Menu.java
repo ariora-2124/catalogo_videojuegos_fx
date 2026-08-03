@@ -1,9 +1,9 @@
 package menu;
 
-import clases.Desarrolladora;
-import clases.Genero;
-import clases.Juego;
-import clases.Plataforma;
+import model.Desarrolladora;
+import model.Genero;
+import model.Juego;
+import model.Plataforma;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
