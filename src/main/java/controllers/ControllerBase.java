@@ -12,7 +12,7 @@ import ui.*;
 
 public abstract class ControllerBase {
 
-    private Stage stage;
+    protected Stage stage;
 
     public ControllerBase(Stage stage) {
         this.stage = stage;

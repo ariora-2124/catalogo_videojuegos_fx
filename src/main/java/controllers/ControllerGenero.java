@@ -12,25 +12,10 @@ import ui.*;
 
 public class ControllerGenero extends ControllerBase {
 
-    private Stage stage;
 
     public ControllerGenero(Stage stage) {
         super(stage);
     }
-
-
-    public void pruebaSalir () {
-
-        Platform.exit();
-
-    }
-
-    public void pruebaVolver () {
-
-        stage.setScene(new Scene(new MenuInicio(stage, new ControllerInicio(stage)).build()));
-
-    }
-
 
 
 }

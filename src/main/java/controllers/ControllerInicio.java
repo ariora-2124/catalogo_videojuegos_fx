@@ -12,13 +12,10 @@ import ui.*;
 
 public class ControllerInicio extends ControllerBase{
 
-    private Stage stage;
-
     public ControllerInicio(Stage stage) {
         super(stage);
 
     }
-
 
     /*
 
