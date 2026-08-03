@@ -1,5 +1,6 @@
 package ui;
 
+import controllers.ControllerBase;
 import controllers.ControllerInicio;
 import javafx.scene.Parent;
 import javafx.scene.layout.HBox;
@@ -18,7 +19,7 @@ public abstract class MenuBase {
     // atributos de la clase
 
     protected Stage stage;
-    protected ControllerInicio controller;
+    protected ControllerBase controller;
 
     // constructores de MenuBase
 
@@ -26,7 +27,7 @@ public abstract class MenuBase {
         this.stage = stage;
     }
 
-    protected MenuBase (Stage stage, ControllerInicio controller) {
+    protected MenuBase (Stage stage, ControllerBase controller) {
         this.stage = stage;
         this.controller = controller;
     }
@@ -43,11 +44,11 @@ public abstract class MenuBase {
 
         Button salir = new Button("Salir");
         salir.setOnAction(
-                e -> controller.pruebaSalir());
+                e -> controller.salirPrograma());
 
         Button volver = new Button("Volver");
         volver.setOnAction(
-                e -> controller.pruebaVolver());
+                e -> controller.volverMenuInicio());
 
         HBox hbox = new HBox();
         hbox.getChildren().addAll(salir,volver);

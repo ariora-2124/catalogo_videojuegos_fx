@@ -6,15 +6,16 @@ import javafx.stage.Stage;
 import ui.*;
 
 /**
- * Por concretar
+ * Esta es la clase Controller encargada de gestionar la lógica de las acciones
+ * de los eventos que se realizan en la clase MenuGenero.
  */
 
-public class ControllerGenero {
+public class ControllerGenero extends ControllerBase {
 
     private Stage stage;
 
     public ControllerGenero(Stage stage) {
-        this.stage = stage;
+        super(stage);
     }
 
 

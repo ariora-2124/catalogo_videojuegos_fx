@@ -1,5 +1,6 @@
 package ui;
 
+import controllers.ControllerGenero;
 import controllers.ControllerInicio;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -14,6 +15,8 @@ import javafx.stage.Stage;
 
 public class MenuInicio extends MenuBase {
 
+    private ControllerInicio controllerInicio;
+
     // constructor de la clase
 
     public MenuInicio(Stage stage) {
@@ -22,6 +25,7 @@ public class MenuInicio extends MenuBase {
 
     public MenuInicio(Stage primaryStage, ControllerInicio controller) {
         super(primaryStage,controller);
+        this.controllerInicio = controller;
     }
 
 
@@ -46,24 +50,24 @@ public class MenuInicio extends MenuBase {
         Button gestionarJuegos = new Button("Gestionar juegos");
 
         gestionarJuegos.setOnAction(
-                e -> controller.pruebaControllerJuego(stage));
+                e -> controllerInicio.pruebaControllerJuego(stage));
 
         Button gestionarGeneros = new Button("Gestionar generos");
 
         gestionarGeneros.setOnAction(
-                e -> controller.mostrarMenuGenero(stage, controller));
+                e -> controllerInicio.mostrarMenuGenero(stage, new ControllerGenero(stage)));
 
 
         Button gestionarPlataformas = new Button("Gestionar plataformas");
 
         gestionarPlataformas.setOnAction(
-                e -> controller.pruebaControllerPlataforma(stage));
+                e -> controllerInicio.pruebaControllerPlataforma(stage));
 
 
         Button gestionarDesarrolladores = new Button("Gestionar desarrolladores");
 
         gestionarDesarrolladores.setOnAction(
-                e -> controller.pruebaControllerDesarrolladora(stage));
+                e -> controllerInicio.pruebaControllerDesarrolladora(stage));
 
         bloquePrincipal.getChildren().addAll(
                 gestionarJuegos,gestionarGeneros,
@@ -76,7 +80,7 @@ public class MenuInicio extends MenuBase {
     protected Parent getSalida() {
         Button salir = new Button("Salir");
 
-        salir.setOnAction(e -> controller.pruebaSalir());
+        salir.setOnAction(e -> controller.salirPrograma());
 
         return salir;
     }

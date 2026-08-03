@@ -10,12 +10,13 @@ import ui.*;
  * contendrá el codigo heredable para los demás
  */
 
-public class ControllerInicio {
+public class ControllerInicio extends ControllerBase{
 
     private Stage stage;
 
     public ControllerInicio(Stage stage) {
-        this.stage = stage;
+        super(stage);
+
     }
 
 
@@ -29,7 +30,7 @@ public class ControllerInicio {
 
      */
 
-    public void mostrarMenuGenero (Stage stage, ControllerInicio controller) {
+    public void mostrarMenuGenero (Stage stage, ControllerGenero controller) {
 
         stage.setScene(new Scene(new MenuGenero(stage, controller).build()));
 
@@ -52,19 +53,5 @@ public class ControllerInicio {
         stage.setScene(new Scene(new MenuDesarrollador(stage).build()));
 
     }
-
-    public void pruebaSalir () {
-
-        Platform.exit();
-
-    }
-
-    public void pruebaVolver () {
-
-        stage.setScene(new Scene(new MenuInicio(stage, new ControllerInicio(stage)).build()));
-
-    }
-
-
 
 }
