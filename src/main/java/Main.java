@@ -4,15 +4,17 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import ui.MenuInicio;
-
 import java.io.IOException;
 
 /**
  * Clase Main del proyecto encargada de arrancar la app
  * su objetivo es arrancar las ventanas con launch gracias al metodo start
+ * ademas se encarga de inicializar los datos de prueba en la bbdden caso de
+ * ser el primer arranque
  */
 
 public class Main extends Application {
+
     public static void main(String[] args) {
 
         try {
@@ -34,7 +36,7 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        // objeto de la clase menu inicio con stage como parametro
+        // objeto de la clase menu inicio con stage como parametro y controller inicio
         MenuInicio menuPrincipal = new MenuInicio(stage,new ControllerInicio(stage));
 
         // llamada al metodo build de MenuBase encargado de construir la estructura de cajas

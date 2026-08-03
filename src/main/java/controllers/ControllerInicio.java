@@ -6,11 +6,13 @@ import javafx.stage.Stage;
 import ui.*;
 
 /**
- * Esta clase es la base para todos los controladores
- * contendrá el codigo heredable para los demás
+ * Esta clase es el menú principal de la aplicación desde
+ * ella se accede a los otros menús también se puede volver a ella desde los menús
  */
 
-public class ControllerInicio extends ControllerBase{
+public class ControllerInicio extends ControllerBase {
+
+    // contructor de la clase con stage como parametro
 
     public ControllerInicio(Stage stage) {
         super(stage);
