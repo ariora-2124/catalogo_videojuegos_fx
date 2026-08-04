@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 
 /**
  * Esta clase representa el menú desde el que se gestionan todas las acciones CRUD
- * que se puede realizar con los generos de videojuegos extiende MenuBase y hereda su estructura
+ * que se puede realizar con los juegos de videojuegos extiende MenuBase y hereda su estructura
  */
 
 public class MenuJuego extends MenuBase {
@@ -32,7 +32,7 @@ public class MenuJuego extends MenuBase {
 
     @Override
     protected String getTitulo() {
-        return "Menu Generos";
+        return "Menu juegos";
     }
 
     @Override
@@ -45,25 +45,25 @@ public class MenuJuego extends MenuBase {
 
         // botones de las gestiones
 
-        Button añadirGeneros = new Button("Añdadir generos");
+        Button añadirGeneros = new Button("Añdadir juegos");
 
         añadirGeneros.setOnAction(e -> {
             stage.setScene(new Scene( new StackPane()));
         });
 
-        Button buscarGeneros = new Button("Buscar generos");
+        Button buscarGeneros = new Button("Buscar juegos");
 
         buscarGeneros.setOnAction(e -> {
             stage.setScene(new Scene( new StackPane()));
         });
 
-        Button actualizarGeneros = new Button("Actualizar generos");
+        Button actualizarGeneros = new Button("Actualizar juegos");
 
         actualizarGeneros.setOnAction(e -> {
             stage.setScene(new Scene( new StackPane()));
         });
 
-        Button borrarGeneros = new Button("Borrar generos");
+        Button borrarGeneros = new Button("Borrar juegos");
 
         borrarGeneros.setOnAction(e -> {
             stage.setScene(new Scene( new StackPane()));
