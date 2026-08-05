@@ -1,5 +1,6 @@
 package ui;
 
+import controllers.ControllerDesarrollador;
 import controllers.ControllerInicio;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -21,7 +22,7 @@ public class MenuDesarrollador extends MenuBase {
         super(primaryStage);
     }
 
-    public MenuDesarrollador(Stage primaryStage, ControllerInicio controller) {
+    public MenuDesarrollador(Stage primaryStage, ControllerDesarrollador controller) {
         super(primaryStage,controller);
     }
 

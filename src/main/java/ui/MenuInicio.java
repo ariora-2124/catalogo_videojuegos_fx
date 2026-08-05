@@ -1,5 +1,6 @@
 package ui;
 
+import controllers.ControllerDesarrollador;
 import controllers.ControllerGenero;
 import controllers.ControllerInicio;
 import javafx.scene.Parent;
@@ -67,7 +68,7 @@ public class MenuInicio extends MenuBase {
         Button gestionarDesarrolladores = new Button("Gestionar desarrolladores");
 
         gestionarDesarrolladores.setOnAction(
-                e -> controllerInicio.pruebaControllerDesarrolladora(stage));
+                e -> controllerInicio.mostrarMenuDesarrolladoras(stage, new ControllerDesarrollador(stage)));
 
         bloquePrincipal.getChildren().addAll(
                 gestionarJuegos,gestionarGeneros,
