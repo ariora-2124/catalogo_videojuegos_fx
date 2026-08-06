@@ -35,13 +35,13 @@ public class ControllerInicio extends ControllerBase {
 
     }
 
-    public void pruebaControllerPlataforma(Stage stage) {
+    public void mostrarMenuPlataforma (Stage stage, ControllerPlataforma controller) {
 
-        stage.setScene(new Scene(new MenuPlataforma(stage).build()));
+        stage.setScene(new Scene(new MenuPlataforma(stage, controller).build()));
 
     }
 
-    public void pruebaControllerJuego(Stage stage) {
+    public void pruebaControllerJuego (Stage stage) {
 
         stage.setScene(new Scene(new MenuJuego(stage).build()));
 

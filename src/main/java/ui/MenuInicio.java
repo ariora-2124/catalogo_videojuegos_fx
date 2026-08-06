@@ -3,6 +3,7 @@ package ui;
 import controllers.ControllerDesarrollador;
 import controllers.ControllerGenero;
 import controllers.ControllerInicio;
+import controllers.ControllerPlataforma;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
@@ -62,7 +63,7 @@ public class MenuInicio extends MenuBase {
         Button gestionarPlataformas = new Button("Gestionar plataformas");
 
         gestionarPlataformas.setOnAction(
-                e -> controllerInicio.pruebaControllerPlataforma(stage));
+                e -> controllerInicio.mostrarMenuPlataforma(stage, new ControllerPlataforma(stage)));
 
 
         Button gestionarDesarrolladores = new Button("Gestionar desarrolladores");
