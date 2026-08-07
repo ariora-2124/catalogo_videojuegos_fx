@@ -1,9 +1,6 @@
 package ui;
 
-import controllers.ControllerDesarrollador;
-import controllers.ControllerGenero;
-import controllers.ControllerInicio;
-import controllers.ControllerPlataforma;
+import controllers.*;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
@@ -52,7 +49,7 @@ public class MenuInicio extends MenuBase {
         Button gestionarJuegos = new Button("Gestionar juegos");
 
         gestionarJuegos.setOnAction(
-                e -> controllerInicio.pruebaControllerJuego(stage));
+                e -> controllerInicio.mostrarMenuJuego(stage, new ControllerJuego(stage)));
 
         Button gestionarGeneros = new Button("Gestionar generos");
 

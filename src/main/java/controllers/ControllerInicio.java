@@ -41,9 +41,9 @@ public class ControllerInicio extends ControllerBase {
 
     }
 
-    public void pruebaControllerJuego (Stage stage) {
+    public void mostrarMenuJuego (Stage stage, ControllerJuego controller) {
 
-        stage.setScene(new Scene(new MenuJuego(stage).build()));
+        stage.setScene(new Scene(new MenuJuego(stage, controller).build()));
 
     }
 
