@@ -1,0 +1,154 @@
+
+
+#################
+ 1. MENÚ INICIO
+#################
+
+Es la primera pantalla. Manda a cada sección.
+
+    +-----------------------------------------+
+    |               INICIO                    |
+    |                                         |
+    |   [ Género ]                            |
+    |                                         |
+    |   [ Plataforma ]                        |
+    |                                         |
+    |   [ Desarrolladora (Madres) ]           |
+    |                                         |
+    |   [ Salir ]                             |
+    +-----------------------------------------+
+
+- Cada botón abre el menú general de esa entidad.
+- Salir cierra la app.
+
+
+
+#################
+ 2. MENÚ GENERAL  (Género / Plataforma / Desarrolladora)
+#################
+
+Mismo diseño para los tres. Aquí se elige la operación (CRUD).
+
+    +--------------------------------------------------+
+    |          MENÚ  <Género/Plataforma/Desarr.>       |
+    |                                                  |
+    |   [ Añadir ]          [ Buscar todos ]           |
+    |                                                  |
+    |   [ Actualizar ]      [ Borrar ]                 |
+    |                                                  |
+    |   [ Salir ]           [ Volver ]                 |
+    +--------------------------------------------------+
+
+Botones:
+- Añadir: Abre la ventana de insertar
+- Buscar todos: Abre la ventana con la tabla
+- Actualizar: Abre la ventana de actualizar
+- Borrar: (mismo estilo, pendiente de rematar)
+- Salir: Cierra la app
+- Volver: Vuelve al menú inicio
+
+
+
+#################
+ 3. VENTANA "AÑADIR"
+#################
+
+Un campo de texto para el nombre y un botón para insertar.
+
+    +--------------------------------------------------+
+    |                    AÑADIR                        |
+    |                                                  |
+    |   Nombre del/la <X>:  [__________________]  (*)  |
+    |                                                  |
+    |              [ Insertar nombre ]                 |
+    +--------------------------------------------------+
+
+(*) Al pulsar insertar, sale ventana emergente según el resultado:
+
+  -> Si va bien: "El/la <nombre> se ha añadido correctamente"
+  -> Si falla: "El/la <nombre> no se ha podido añadir"
+
+#################
+ 4. VENTANA "ACTUALIZAR"
+#################
+
+Primero se elige el elemento de la tabla, luego se escribe el nuevo
+nombre. Misma tabla que en "Buscar todos", pero pensada para elegir fila.
+
+  Paso 1: Elegir el elemento a actualizar:
+
+    +-------------------------------------------+
+    |    ID  |  Nombre                          |
+    |--------|----------------------------------|
+    |    1   |  ~~~~~~~~~~                       |
+    |    2   |  ~~~~~~~~~~                       |
+    |    3   |  ~~~~~~~~~~                       |
+    |    4   |  ~~~~~~~~~~                       |
+    |    5   |  ~~~~~~~~~~                       |
+    +-------------------------------------------+
+            (click en la fila que quiero cambiar)
+
+  Paso 2: Escribir el nuevo nombre:
+
+    +-------------------------------------------+
+    |   Nuevo nombre de <X>:                    |
+    |   [__________________]                    |
+    +-------------------------------------------+
+
+  Resultado (ventana emergente):
+
+    (v) "El elemento se ha actualizado. Nuevo nombre: <nuevo nombre>"
+    (x) "El elemento no se ha actualizado"
+
+Nota mía: el diseño de Borrar es el mismo que este, pero con otros
+textos (elegir elemento de la tabla y confirmar).
+
+
+
+===============================================================
+ 5. VENTANA "BUSCAR TODOS"
+===============================================================
+
+Abre una VENTANA NUEVA con la tabla de todos los registros de la entidad.
+
+    +-------------------------------------------+
+    |    ID  |  Nombre                          |
+    |--------|----------------------------------|
+    |    1   |  ~~~~~~~~~~                       |
+    |    2   |  ~~~~~~~~~~                       |
+    |    3   |  ~~~~~~~~~~                       |
+    |    4   |  ~~~~~~~~~~                       |
+    |    5   |  ~~~~~~~~~~                       |
+    +-------------------------------------------+
+
+- Se rellena con todos los datos de la tabla (todos los registros).
+- Es una ventana nueva, no reemplaza al menú.
+
+Caso especial -> si no hay registros (0 filas):
+
+    +-------------------------------------------+
+    |   No hay ninguno                          |
+    +-------------------------------------------+
+    (mensaje de error / aviso al usuario)
+
+
+
+===============================================================
+ RESUMEN DE NAVEGACIÓN
+===============================================================
+
+  INICIO
+    |-- Género        --> Menú general --> Añadir / Buscar todos /
+    |                                      Actualizar / Borrar
+    |-- Plataforma    --> (igual)
+    |-- Desarrolladora--> (igual)
+    |-- Salir
+
+  Desde cualquier menú general:
+    Volver --> vuelve a INICIO
+    Salir  --> cierra la app
+
+
+Pendientes que anoté:
+- Rematar el diseño de Borrar (reutilizar el de Actualizar).
+- Decidir bien los textos de las ventanas emergentes de error.
