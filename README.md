@@ -1,6 +1,6 @@
 # Catálogo de videjuegos FX
 
-Por definir
+Debido a un alto volumen de trabajo en el entorno personal, este proyecto queda en standbay temporalmente.
 
 ### Tecnologías usadas
 
