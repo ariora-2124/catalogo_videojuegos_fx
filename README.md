@@ -1,4 +1,4 @@
-# Catálogo de videjuegos FX
+# Catálogo de videojuegos FX
 
 Este proyecto vuelve a la vida como parte de mi tfg.
 
@@ -12,7 +12,7 @@ Este proyecto vuelve a la vida como parte de mi tfg.
 - Scene Builder
 - Maven
 
-Proximamente
+Próximamente
 
 - jBCrypt
 - HttpClient
