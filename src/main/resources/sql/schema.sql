@@ -43,7 +43,7 @@ id_juego int,
 id_genero int,
 PRIMARY KEY(id_juego,id_genero),
 CONSTRAINT fk_juego
-FOREIGN KEY(id_juego) REFERENCES juegos(id_juego),
+FOREIGN KEY(id_juego) REFERENCES juegos(id_juego) ON DELETE CASCADE,
 CONSTRAINT fk_genero
 FOREIGN KEY(id_genero) REFERENCES generos(id_genero)
 );
@@ -53,7 +53,7 @@ id_juego int,
 id_plataforma int,
 PRIMARY KEY(id_juego,id_plataforma),
 CONSTRAINT fk_juego_plataforma
-FOREIGN KEY(id_juego) REFERENCES juegos(id_juego),
+FOREIGN KEY(id_juego) REFERENCES juegos(id_juego) ON DELETE CASCADE,
 CONSTRAINT fk_plataforma
 FOREIGN KEY(id_plataforma) REFERENCES plataformas(id_plataforma)
 );
@@ -78,4 +78,17 @@ CONSTRAINT fk_coleccion_juego
 FOREIGN KEY(id_juego) REFERENCES juegos(id_juego),
 CONSTRAINT fk_coleccion_plataforma
 FOREIGN KEY(id_plataforma) REFERENCES plataformas(id_plataforma)
+);
+
+CREATE TABLE IF NOT EXISTS lista_deseados (
+id_usuario int,
+id_juego int,
+precio_maximo DECIMAL(10,2),
+fecha_anadido TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT null,
+PRIMARY KEY(id_usuario,id_juego),
+CONSTRAINT chk_precio_maximo CHECK (precio_maximo >= 0),
+CONSTRAINT fk_deseados_usuario
+FOREIGN KEY(id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+CONSTRAINT fk_deseados_juego
+FOREIGN KEY(id_juego) REFERENCES juegos(id_juego)
 );
