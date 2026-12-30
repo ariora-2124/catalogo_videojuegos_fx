@@ -26,14 +26,12 @@ nombre_desarrolladora VARCHAR_IGNORECASE(100) NOT null UNIQUE
 
 CREATE TABLE IF NOT EXISTS juegos (
 id_juego int PRIMARY KEY AUTO_INCREMENT,
+steam_appid int UNIQUE,
 nombre_juego VARCHAR(100) NOT null,
-nombre_director VARCHAR(100),
-precio decimal(10,2) NOT null,
-pagina_web VARCHAR(255),
-multijugador BOOLEAN NOT null,
 descripcion_juego TEXT,
+fecha_lanzamiento DATE,
 nota_metacritic int,
-nota_personal decimal(10,2),
+ruta_portada VARCHAR(255),
 id_desarrolladora int,
 CONSTRAINT fk_desarrolladora
 FOREIGN KEY(id_desarrolladora)
