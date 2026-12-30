@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS usuarios (
 id_usuario int PRIMARY KEY AUTO_INCREMENT,
-nombre_usuario VARCHAR(50) NOT null UNIQUE,
+nombre_usuario VARCHAR_IGNORECASE(50) NOT null UNIQUE,
 contrasena_hash VARCHAR(60) NOT null,
 pregunta_seguridad VARCHAR(150) NOT null,
 respuesta_hash VARCHAR(60) NOT null,
