@@ -12,16 +12,16 @@ CONSTRAINT chk_rol CHECK (rol IN ('USUARIO', 'ADMIN'))
 
 CREATE TABLE IF NOT EXISTS plataformas (
 id_plataforma int PRIMARY KEY AUTO_INCREMENT,
-nombre_plataforma VARCHAR(100) NOT null UNIQUE
+nombre_plataforma VARCHAR_IGNORECASE(100) NOT null UNIQUE
 );
 CREATE TABLE IF NOT EXISTS generos (
 id_genero int PRIMARY KEY AUTO_INCREMENT,
-nombre_genero VARCHAR(100) NOT null UNIQUE
+nombre_genero VARCHAR_IGNORECASE(100) NOT null UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS desarrolladoras (
 id_desarrolladora int PRIMARY KEY AUTO_INCREMENT,
-nombre_desarrolladora VARCHAR(100) NOT null UNIQUE
+nombre_desarrolladora VARCHAR_IGNORECASE(100) NOT null UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS juegos (
