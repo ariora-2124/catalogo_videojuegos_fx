@@ -57,3 +57,25 @@ FOREIGN KEY(id_juego) REFERENCES juegos(id_juego),
 CONSTRAINT fk_plataforma
 FOREIGN KEY(id_plataforma) REFERENCES plataformas(id_plataforma)
 );
+
+CREATE TABLE IF NOT EXISTS coleccion (
+id_coleccion int PRIMARY KEY AUTO_INCREMENT,
+id_usuario int NOT null,
+id_juego int NOT null,
+id_plataforma int NOT null,
+estado VARCHAR(10) DEFAULT 'PENDIENTE' NOT null,
+valoracion DECIMAL(3,1),
+horas_jugadas int DEFAULT 0 NOT null,
+comentario TEXT,
+fecha_anadido TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT null,
+CONSTRAINT uq_coleccion_usuario_juego UNIQUE (id_usuario, id_juego),
+CONSTRAINT chk_estado CHECK (estado IN ('PENDIENTE', 'JUGANDO', 'TERMINADO', 'ABANDONADO')),
+CONSTRAINT chk_valoracion CHECK (valoracion BETWEEN 0 AND 10),
+CONSTRAINT chk_horas CHECK (horas_jugadas >= 0),
+CONSTRAINT fk_coleccion_usuario
+FOREIGN KEY(id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+CONSTRAINT fk_coleccion_juego
+FOREIGN KEY(id_juego) REFERENCES juegos(id_juego),
+CONSTRAINT fk_coleccion_plataforma
+FOREIGN KEY(id_plataforma) REFERENCES plataformas(id_plataforma)
+);
