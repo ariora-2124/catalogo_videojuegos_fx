@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 /**
@@ -25,31 +26,30 @@ public class JuegoDAO {
 
         //consulta INSERT SQL
 
-        String insertarSQL =
-                "INSERT INTO juegos (nombre_juego,nombre_director, precio,\n" +
-                "pagina_web, multijugador,descripcion_juego, \n" +
-                "nota_metacritic,nota_personal,id_desarrolladora)\n" +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String insertarSQL = """
+                INSERT INTO juegos (steam_appid, nombre_juego, descripcion_juego,
+                fecha_lanzamiento, nota_metacritic, ruta_portada, id_desarrolladora)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """;
 
         /*
          * try/catch para manejar las excepciones SQL
          * en el bloque try preparamos la consulta
          * le pasamos los datos del objeto juego
+         * los que pueden ser null ahora van con setObject, porque setInt no admite null
          * ejecutamos el update
          */
 
         try(Connection conexion = ConexionDB.conectar();
             PreparedStatement ps = conexion.prepareStatement(insertarSQL)) {
 
-            ps.setString(1, juegos.getNombreJuego());
-            ps.setString(2, juegos.getNombreDirector());
-            ps.setDouble(3, juegos.getPrecio());
-            ps.setString(4, juegos.getPaginaWeb());
-            ps.setBoolean(5, juegos.isMultijugador());
-            ps.setString(6, juegos.getDescripcionJuego());
-            ps.setInt(7, juegos.getNotaMetacritic());
-            ps.setDouble(8, juegos.getNotaPersonal());
-            ps.setInt(9, juegos.getIdDesarrolladora());
+            ps.setObject(1, juegos.getSteamAppid());
+            ps.setString(2, juegos.getNombreJuego());
+            ps.setString(3, juegos.getDescripcionJuego());
+            ps.setObject(4, juegos.getFechaLanzamiento());
+            ps.setObject(5, juegos.getNotaMetacritic());
+            ps.setString(6, juegos.getRutaPortada());
+            ps.setObject(7, juegos.getIdDesarrolladora());
 
             ps.executeUpdate();
 
@@ -65,18 +65,16 @@ public class JuegoDAO {
 
     public ArrayList<Juego> buscarTodos() throws SQLException {
 
-        // Consulta SQL que selecciona id y nombre, nombre director, precio, ficha steam,
-        // multijugador, descripcion juego, notas y ide desarrolladora
+        // Consulta SQL que selecciona id, id de steam, nombre, descripcion,
+        // fecha de lanzamiento, nota, ruta de la portada e id de la desarrolladora
         // ArrayList para guardar la consulta
 
         ArrayList<Juego> listajuegos = new ArrayList<>();
-        String busquedaSQL =
-                "SELECT id_juego, nombre_juego, \n" +
-                "nombre_director, precio, \n" +
-                "pagina_web, multijugador, \n" +
-                "descripcion_juego, nota_metacritic, \n" +
-                "nota_personal, id_desarrolladora\n" +
-                "FROM juegos";
+        String busquedaSQL = """
+                SELECT id_juego, steam_appid, nombre_juego, descripcion_juego,
+                fecha_lanzamiento, nota_metacritic, ruta_portada, id_desarrolladora
+                FROM juegos
+                """;
 
         /*
          * try/catch whith resourcess que cerrará los recursos de forma automática
@@ -91,11 +89,12 @@ public class JuegoDAO {
             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                Juego j = new Juego(rs.getInt("id_juego"), rs.getString("nombre_juego"),
-                        rs.getString("nombre_director"), rs.getDouble("precio"),
-                        rs.getString("pagina_web"), rs.getBoolean("multijugador"),
-                        rs.getString("descripcion_juego"), rs.getInt("nota_metacritic"),
-                        rs.getDouble("nota_personal"), rs.getInt("id_desarrolladora"),
+                // getObject devuelve null si la columna esta vacia, getInt devolveria 0
+                Juego j = new Juego(rs.getInt("id_juego"), rs.getObject("steam_appid", Integer.class),
+                        rs.getString("nombre_juego"), rs.getString("descripcion_juego"),
+                        rs.getObject("fecha_lanzamiento", LocalDate.class),
+                        rs.getObject("nota_metacritic", Integer.class),
+                        rs.getString("ruta_portada"), rs.getObject("id_desarrolladora", Integer.class),
                         new ArrayList<>(), new ArrayList<>());
 
                 listajuegos.add(j);
@@ -115,38 +114,36 @@ public class JuegoDAO {
     public void actualizar (Juego juegos) throws SQLException{
 
         // Empezando a usar el block text para mayor legibilidad
-        // Consulta UPDATE para la tabla desarrolladoras
+        // Consulta UPDATE para la tabla juegos
 
         String actualizarSQL = """
                                 UPDATE juegos
-                                SET nombre_juego = ?, nombre_director = ?, precio = ?,
-                                pagina_web = ?, multijugador = ?, descripcion_juego = ?,
-                                nota_metacritic = ?, nota_personal = ?, id_desarrolladora = ?
+                                SET steam_appid = ?, nombre_juego = ?, descripcion_juego = ?,
+                                fecha_lanzamiento = ?, nota_metacritic = ?, ruta_portada = ?,
+                                id_desarrolladora = ?
                                 WHERE id_juego = ?
                                 """;
 
         /*
          *  try/catch whith resourcess con la conexion y
          *  la consulta preparada para cerrarse de forma automática
-         *  preparamos los 2 valores y obtenemos su valores con los getters
+         *  preparamos los valores y los obtenemos con los getters
          */
 
         try(Connection conexion = ConexionDB.conectar();
             PreparedStatement ps = conexion.prepareStatement(actualizarSQL)) {
 
             //set
-            ps.setString(1,juegos.getNombreJuego());
-            ps.setString(2,juegos.getNombreDirector());
-            ps.setDouble(3,juegos.getPrecio());
-            ps.setString(4, juegos.getPaginaWeb());
-            ps.setBoolean(5, juegos.isMultijugador());
-            ps.setString(6, juegos.getDescripcionJuego());
-            ps.setInt(7, juegos.getNotaMetacritic());
-            ps.setDouble(8, juegos.getNotaPersonal());
-            ps.setInt(9, juegos.getIdDesarrolladora());
+            ps.setObject(1, juegos.getSteamAppid());
+            ps.setString(2, juegos.getNombreJuego());
+            ps.setString(3, juegos.getDescripcionJuego());
+            ps.setObject(4, juegos.getFechaLanzamiento());
+            ps.setObject(5, juegos.getNotaMetacritic());
+            ps.setString(6, juegos.getRutaPortada());
+            ps.setObject(7, juegos.getIdDesarrolladora());
 
             //where
-            ps.setInt(10,juegos.getIdJuego());
+            ps.setInt(8, juegos.getIdJuego());
 
             ps.executeUpdate();
 

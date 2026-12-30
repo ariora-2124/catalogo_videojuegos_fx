@@ -1,5 +1,6 @@
 package model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 /**
@@ -10,17 +11,16 @@ import java.util.ArrayList;
 public class Juego {
 
     // variables de la clase
+    // los Integer son columnas que pueden estar vacias, un int no admite null
 
     private int idJuego;
+    private Integer steamAppid;
     private String nombreJuego;
-    private String nombreDirector;
-    private double precio;
-    private String paginaWeb;
-    private boolean multijugador;
     private String descripcionJuego;
-    private int notaMetacritic;
-    private double notaPersonal;
-    private int idDesarrolladora;
+    private LocalDate fechaLanzamiento;
+    private Integer notaMetacritic;
+    private String rutaPortada;
+    private Integer idDesarrolladora;
 
     // listas para los generos y plataformas
 
@@ -44,20 +44,18 @@ public class Juego {
 
     }
 
-    public Juego (int idJuego, String nombreJuego, String nombreDirector,
-                  double precio, String paginaWeb, boolean multijugador,
-                  String descripcionJuego, int notaMetacritic, double notaPersonal,
-                  int idDesarrolladora, ArrayList<Genero> generos,ArrayList<Plataforma> plataformas) {
+    public Juego (int idJuego, Integer steamAppid, String nombreJuego,
+                  String descripcionJuego, LocalDate fechaLanzamiento,
+                  Integer notaMetacritic, String rutaPortada, Integer idDesarrolladora,
+                  ArrayList<Genero> generos, ArrayList<Plataforma> plataformas) {
 
         setIdJuego(idJuego);
+        setSteamAppid(steamAppid);
         setNombreJuego(nombreJuego);
-        setNombreDirector(nombreDirector);
-        setPrecio(precio);
-        setPaginaWeb(paginaWeb);
-        setMultijugador(multijugador);
         setDescripcionJuego(descripcionJuego);
+        setFechaLanzamiento(fechaLanzamiento);
         setNotaMetacritic(notaMetacritic);
-        setNotaPersonal(notaPersonal);
+        setRutaPortada(rutaPortada);
         setIdDesarrolladora(idDesarrolladora);
 
         setGeneros(generos);
@@ -75,44 +73,20 @@ public class Juego {
         this.idJuego = idJuego;
     }
 
+    public Integer getSteamAppid() {
+        return steamAppid;
+    }
+
+    public void setSteamAppid(Integer steamAppid) {
+        this.steamAppid = steamAppid;
+    }
+
     public String getNombreJuego() {
         return nombreJuego;
     }
 
     public void setNombreJuego(String nombreJuego) {
         this.nombreJuego = nombreJuego;
-    }
-
-    public String getNombreDirector() {
-        return nombreDirector;
-    }
-
-    public void setNombreDirector(String nombreDirector) {
-        this.nombreDirector = nombreDirector;
-    }
-
-    public double getPrecio() {
-        return precio;
-    }
-
-    public void setPrecio(double precio) {
-        this.precio = precio;
-    }
-
-    public String getPaginaWeb() {
-        return paginaWeb;
-    }
-
-    public void setPaginaWeb(String paginaWeb) {
-        this.paginaWeb = paginaWeb;
-    }
-
-    public boolean isMultijugador() {
-        return multijugador;
-    }
-
-    public void setMultijugador(boolean multijugador) {
-        this.multijugador = multijugador;
     }
 
     public String getDescripcionJuego() {
@@ -123,27 +97,35 @@ public class Juego {
         this.descripcionJuego = descripcionJuego;
     }
 
-    public int getNotaMetacritic() {
+    public LocalDate getFechaLanzamiento() {
+        return fechaLanzamiento;
+    }
+
+    public void setFechaLanzamiento(LocalDate fechaLanzamiento) {
+        this.fechaLanzamiento = fechaLanzamiento;
+    }
+
+    public Integer getNotaMetacritic() {
         return notaMetacritic;
     }
 
-    public void setNotaMetacritic(int notaMetacritic) {
+    public void setNotaMetacritic(Integer notaMetacritic) {
         this.notaMetacritic = notaMetacritic;
     }
 
-    public double getNotaPersonal() {
-        return notaPersonal;
+    public String getRutaPortada() {
+        return rutaPortada;
     }
 
-    public void setNotaPersonal(double notaPersonal) {
-        this.notaPersonal = notaPersonal;
+    public void setRutaPortada(String rutaPortada) {
+        this.rutaPortada = rutaPortada;
     }
 
-    public int getIdDesarrolladora() {
+    public Integer getIdDesarrolladora() {
         return idDesarrolladora;
     }
 
-    public void setIdDesarrolladora(int idDesarrolladora) {
+    public void setIdDesarrolladora(Integer idDesarrolladora) {
         this.idDesarrolladora = idDesarrolladora;
     }
 
@@ -169,14 +151,12 @@ public class Juego {
     public String toString() {
         return "Juego{" +
                 "idJuego=" + idJuego +
+                ", steamAppid=" + steamAppid +
                 ", nombreJuego='" + nombreJuego + '\'' +
-                ", nombreDirector='" + nombreDirector + '\'' +
-                ", precio=" + precio +
-                ", fichaSteam='" + paginaWeb + '\'' +
-                ", multijugador=" + multijugador +
                 ", descripcionJuego='" + descripcionJuego + '\'' +
+                ", fechaLanzamiento=" + fechaLanzamiento +
                 ", notaMetacritic=" + notaMetacritic +
-                ", notaPersonal=" + notaPersonal +
+                ", rutaPortada='" + rutaPortada + '\'' +
                 ", idDesarrolladora=" + idDesarrolladora +
                 '}';
     }
