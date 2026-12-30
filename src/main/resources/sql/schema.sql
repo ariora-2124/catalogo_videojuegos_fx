@@ -1,3 +1,15 @@
+CREATE TABLE IF NOT EXISTS usuarios (
+id_usuario int PRIMARY KEY AUTO_INCREMENT,
+nombre_usuario VARCHAR_IGNORECASE(50) NOT null UNIQUE,
+contrasena_hash VARCHAR(60) NOT null,
+pregunta_seguridad VARCHAR(150) NOT null,
+respuesta_hash VARCHAR(60) NOT null,
+rol VARCHAR(10) DEFAULT 'USUARIO' NOT null,
+bloqueado BOOLEAN DEFAULT FALSE NOT null,
+fecha_alta TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT null,
+CONSTRAINT chk_rol CHECK (rol IN ('USUARIO', 'ADMIN'))
+);
+
 CREATE TABLE IF NOT EXISTS plataformas (
 id_plataforma int PRIMARY KEY AUTO_INCREMENT,
 nombre_plataforma VARCHAR(100) NOT null
