@@ -40,7 +40,7 @@ public class Usuario {
     public Usuario (String nombreUsuario, String contrasenaHash,
                     String preguntaSeguridad, String respuestaHash) {
 
-        // this() llama al constructor de arriba, que pone el rol
+        // this() llama al constructor de arriba y pone el rol
 
         this();
         setNombreUsuario(nombreUsuario);
