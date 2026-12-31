@@ -1,8 +1,8 @@
 package model;
 
 /**
- * Esta clase representa a una desarrolladora de videojuegos (Game Freak, Front Software, etc)
- * Corresponde a la tabla desarrolladora de la bbdd
+ * Esta clase representa a una desarrolladoras de videojuegos (Game Freak, FromSoftware, etc)
+ * Corresponde a la tabla desarrolladoras de la bbdd
  */
 
 public class Desarrolladora {
