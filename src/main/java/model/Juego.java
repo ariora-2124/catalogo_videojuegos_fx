@@ -40,6 +40,8 @@ public class Juego {
 
     public Juego (int idJuego) {
 
+        // this() llama al constructor vacio y  que crea las listas
+        this();
         setIdJuego(idJuego);
 
     }
