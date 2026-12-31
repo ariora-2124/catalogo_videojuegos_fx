@@ -12,6 +12,7 @@ import java.sql.SQLException;
 public class ConexionDB {
 
     // Variables para conectar con H2
+    // Estoy pensando si endurecer un poco las credenciales por defecto como buena práctica
 
     private static final String URL = "jdbc:h2:./data/catalogo";
     private static final String USER = "sa";
